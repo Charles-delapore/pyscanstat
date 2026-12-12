@@ -1,19 +1,53 @@
 name: CI
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
 
 jobs:
-  test:
+  test-core:
+    name: Core (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        python-version: ["3.10", "3.11", "3.12", "3.13"]
+        python-version: ["3.11", "3.12", "3.13"]
+
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Install
-        run: pip install -e ".[test]"
-      - name: Test (smerc cross-validation skipped without R)
-        run: python -m pytest -q
+      - name: Install core package and dev tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Run unittest suite
+        run: python -m unittest discover -s tests -v
+      - name: Run pytest suite
+        run: pytest -v
+
+  test-optional-extras:
+    name: Optional Extras (${{ matrix.extra }} / Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+        extra: ["numba", "duckdb", "xarray", "all"]
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package with [${{ matrix.extra }}]
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[${{ matrix.extra }},dev]"
+      - name: Run unittest suite with optional backend
+        run: python -m unittest discover -s tests -v
+      - name: Run micro-benchmarks smoke check
+        run: python benchmarks/bench_spacetime_scan.py
