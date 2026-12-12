@@ -1,37 +1,73 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=68.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "pyscanstat"
-version = "0.1.0"
-description = "Exact-likelihood spatial and space-time scan statistics (Kulldorff 1997) in pure Python with Numba acceleration"
+version = "1.0.0"
+description = "Pure-CPU spatiotemporal scan statistics engine for Python with cloud-native geospatial I/O"
 readme = "README.md"
-license = "MIT"
-requires-python = ">=3.9"
-authors = [{name = "Charles-delapore"}]
-keywords = ["spatial scan statistic", "Kulldorff", "disease surveillance", "cluster detection", "Monte Carlo"]
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+    {name = "@Charles-delapore"}
+]
+maintainers = [
+    {name = "@Charles-delapore"}
+]
+keywords = [
+    "scan-statistics",
+    "spatiotemporal",
+    "kulldorff",
+    "geospatial",
+    "epidemiology",
+    "geoparquet",
+    "alphaearth",
+    "anomaly-detection",
+]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering :: GIS",
+    "Topic :: Scientific/Engineering :: Mathematics",
 ]
 dependencies = [
-    "numpy>=1.23",
-    "numba>=0.57",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pandas>=2.1",
+    "geopandas>=0.14",
+    "shapely>=2.0",
+    "pyarrow>=14.0",
 ]
 
 [project.optional-dependencies]
-test = ["pytest>=7"]
-dev = ["pytest>=7"]
+numba = ["numba>=0.59"]
+duckdb = ["duckdb>=1.0"]
+xarray = ["xarray>=2024.1"]
+all = [
+    "numba>=0.59",
+    "duckdb>=1.0",
+    "xarray>=2024.1",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
 
 [project.urls]
 Homepage = "https://github.com/Charles-delapore/pyscanstat"
 Repository = "https://github.com/Charles-delapore/pyscanstat"
+Issues = "https://github.com/Charles-delapore/pyscanstat/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["src"]

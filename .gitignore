@@ -1,9 +1,14 @@
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
 *.egg-info/
-*.bundle
+.eggs/
 build/
 dist/
+.pytest_cache/
+.ruff_cache/
 .venv/
 venv/
-.pytest_cache/
+*.parquet
+*.json
+!COMMIT_PLAN.yaml
